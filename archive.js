@@ -6,15 +6,28 @@ document.addEventListener('click',e=>{if(e.target!==menu)menu.setAttribute('aria
 document.addEventListener('keydown',e=>{if(e.key==='Escape')menu.setAttribute('aria-expanded',false)})
 let personal=[],category='Все',current
 const filters=all('#filters button')
-function decorate(el,item){
- el.querySelector('b')?.remove()
- el.classList.toggle('poster',rooms.includes(item))
- el.dataset.art=item.slug||''
- if(!rooms.includes(item))return
- const title=document.createElement('b')
- title.setAttribute('aria-hidden','true')
- title.textContent=['tape','frame','entry'].includes(item.slug)?item.title.replace(' ','\n'):item.title
- el.append(title)
+function setArtwork(el,r,full=false){
+ const poster=rooms.includes(r)
+ const img=el.querySelector('img')
+ el.classList.toggle('poster',poster)
+ if(poster){
+  const height=[1040,1067,1074,980][series.indexOf(r.series)]
+  img.width=735
+  img.height=height
+  img.src=full?'posters/'+r.image:r.image+'?v=4'
+  if(full){
+   el.href=img.src
+   el.title='Открыть плакат в полном размере'
+   img.alt='Плакат «'+r.title+'» в полном размере'
+  }
+ }else{
+  el.removeAttribute('href')
+  el.removeAttribute('title')
+  img.removeAttribute('width')
+  img.removeAttribute('height')
+  img.alt=''
+  img.src=r.image||'light.webp'
+ }
 }
 function render(){
  const query=search.value.toLowerCase().trim().replaceAll('ё','е')
@@ -29,8 +42,7 @@ function render(){
   const b=document.createElement('button')
   b.className='room'
   b.innerHTML='<span><img loading="lazy" alt=""></span><small></small><strong></strong>'
-  decorate(b.querySelector('span'),r)
-  b.querySelector('img').src=r.image||'light.webp'
+  setArtwork(b.querySelector('span'),r)
   b.querySelector('small').textContent=(r.id?'Моя комната':r.series)+' · '+(r.type==='Рассказы'?'Рассказ':r.type)
   b.querySelector('strong').textContent=r.title
   b.onclick=()=>show(r)
@@ -50,8 +62,7 @@ function show(r){
  stairs.pause()
  preview.pause()
  $('#viewer').hidden=$('#picture').hidden=!r.image
- decorate($('#viewer'),r)
- if(r.image)$('#picture').src=r.image
+ setArtwork($('#viewer'),r,true)
  $('#title').textContent=r.title
  $('#type').textContent=r.id?'Моя комната':r.series||r.type
  $('#story').textContent=r.body

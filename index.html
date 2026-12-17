@@ -7,8 +7,8 @@
 <meta name="theme-color" content="#f1ece0">
 <meta name="description" content="Фотографии, звуки и рассказы клуба «Общий доступ». Пролистайте семейный альбом, послушайте город или запишите свою историю.">
 <link rel="icon" href="light.webp">
-<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css?v=3"><link rel="stylesheet" href="rooms.css">
-<script defer src="wave.js?v=3"></script><script defer src="stories.js"></script><script defer src="archive.js?v=3"></script>
+<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css?v=3"><link rel="stylesheet" href="rooms.css?v=4">
+<script defer src="wave.js?v=3"></script><script defer src="stories.js"></script><script defer src="archive.js?v=4"></script>
 </head>
 <body id="top">
 <header><a href="#top" class="brand">Общий доступ</a>
@@ -46,7 +46,7 @@
 <div aria-live="polite"><small id="date"></small><h3 id="note"></h3><p id="memory"></p></div></div>
 <div id="film"></div></section>
 <section id="places" class="space"><small>По мотивам серии «Пауза»</small><h2>Места, которые <i>мы помним</i></h2>
-<div class="landscapes"><button data-room="album"><img src="album.webp" alt="" loading="lazy"><span>Альбом</span></button><button data-room="voice"><img src="voice.webp" alt="" loading="lazy"><span>Голос</span></button><button data-room="cottage"><img src="cottage.webp" alt="" loading="lazy"><span>Дача</span></button></div></section>
+<div class="landscapes"><button data-room="album"><img src="album.webp?v=4" alt="Альбом" loading="lazy" width="735" height="980"></button><button data-room="voice"><img src="voice.webp?v=4" alt="Голос" loading="lazy" width="735" height="980"></button><button data-room="cottage"><img src="cottage.webp?v=4" alt="Дача" loading="lazy" width="735" height="980"></button></div></section>
 <section id="sound" class="space bleed">
 <div><small>Аудиоархив</small><h2>Звуки <i>прошлого</i></h2><p id="description">Шаги по лестнице, ключи и хлопок двери.</p>
 <div class="player"><audio preload="metadata" src="stairs.mp3" id="stairs"></audio>
@@ -78,6 +78,6 @@
 <details><summary>Откуда взялись истории?</summary><p>Это художественные миниатюры по мотивам четырёх серий плакатов «Общего доступа». Семейный альбом иллюстрирует вымышленную поездку, а звуки собраны специально для архива.</p></details></div></section>
 </main>
 <footer class="bleed"><div><small>Клуб воспоминаний</small><h2>У каждой истории<br><i>есть место.</i></h2><a href="#studio" class="ink">Создать комнату ↑</a></div><img loading="lazy" src="light.webp" alt=""><div><a class="brand" href="#top">Общий доступ</a><a href="#catalog">Каталог</a><a href="#album">Альбом</a><a href="#sound">Звуки</a><a href="#top">Вверх ↑</a></div></footer>
-<dialog id="reader" aria-labelledby="title"><button class="close" aria-label="Закрыть">×</button><div id="viewer"><img id="picture" alt=""></div><article><small id="type"></small><h2 id="title"></h2><p id="story"></p><audio controls id="voice" hidden></audio><p id="credit"></p><div class="tools"><button id="share"></button><button id="next">Следующая комната →</button></div><button id="remove" hidden>Удалить из моего архива</button></article></dialog>
+<dialog id="reader" aria-labelledby="title"><button class="close" aria-label="Закрыть">×</button><a id="viewer" target="_blank" rel="noopener"><img id="picture" alt=""></a><article><small id="type"></small><h2 id="title"></h2><p id="story"></p><audio controls id="voice" hidden></audio><p id="credit"></p><div class="tools"><button id="share"></button><button id="next">Следующая комната →</button></div><button id="remove" hidden>Удалить из моего архива</button></article></dialog>
 </body></html>
 
