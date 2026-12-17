@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Открой комнату. Фотоархив клуба «Общий доступ»</title>
+<meta name="theme-color" content="#f1ece0">
+<meta name="description" content="Семейные снимки, голоса и рассказы клуба «Общий доступ». Загляните в одну из комнат памяти или запишите свою историю.">
+<link rel="icon" href="light.webp">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<script defer src="wave.js"></script><script defer src="archive.js"></script>
+</head>
+<body id="top">
+<header><a href="#top" class="brand">Общий доступ</a>
+<button id="menu" aria-expanded="false" aria-controls="nav">Меню</button>
+<nav id="nav"><a href="#catalog">Каталог</a><button id="info">О проекте</button><button class="studio">Студия записи</button></nav>
+</header>
+<main>
+<section class="intro">
+<small>Фотографии · Звук · Рассказы</small>
+<div class="headline"><h1>Открой <i>комнату.</i></h1><p>Чужие снимки, голоса и истории, к которым можно вернуться.</p></div>
+<div class="feature">
+<button id="door" class="photo" aria-label="Рассмотреть фотографию двери"><img src="light.webp" alt="Полоска света из приоткрытой двери" fetchpriority="high"></button>
+<aside><small>Из архива</small><h2>Свет в<br><i>подъезде</i></h2><p>Вечером дверь хлопает громче обычного.</p><button class="listen">Слушать запись</button></aside>
+</div>
+<div class="caption"><small>Фотография из серии «Комнаты памяти»</small><small>Свет в подъезде</small><a href="#sound">К записи ↓</a></div>
+</section>
+<section id="catalog">
+<div class="headline"><h2>Каталог комнат</h2><input type="search" id="search" placeholder="Найти по названию" aria-label="Найти по названию"></div>
+<div id="filters"><button aria-pressed="true">Все</button><button aria-pressed="false">Фото</button><button aria-pressed="false">Звук</button><button aria-pressed="false">Рассказы</button></div>
+<div id="rooms" aria-live="polite"></div>
+<p id="empty" hidden>Такой комнаты пока нет. <button id="reset">Показать все</button></p>
+<section id="sound">
+<div><small>Аудиоархив</small><h2>Свет в подъезде</h2><p>Шаги по лестнице, ключи и хлопок двери.</p></div>
+<div class="player"><audio preload="metadata" src="stairs.mp3" id="stairs"></audio>
+<div id="wave"><input type="range" min="0" max="24" step="0.1" value="0" aria-label="Позиция записи"></div>
+<div class="controls"><button id="play">Слушать</button><output id="time">0:24</output></div></div>
+</section>
+</section>
+<section class="invite"><div><h2><i>Есть своя история?</i></h2><p>Можно записать её голосом и добавить свою комнату.</p></div>
+<button class="studio action">Открыть студию записи</button></section>
+</main>
+<footer><span class="brand">Общий доступ</span><a href="#top">Вверх ↑</a></footer>
+<dialog id="reader" aria-labelledby="title"><button class="close" aria-label="Закрыть">×</button><img id="picture" alt=""><article><small id="type"></small><h2 id="title"></h2><p id="story"></p><audio controls id="voice" hidden></audio><button id="remove" hidden>Удалить из моего архива</button></article></dialog>
+<dialog id="editor" aria-labelledby="heading"><button class="close" aria-label="Закрыть">×</button><form>
+<small>Студия записи</small><h2 id="heading">Своя комната</h2>
+<p>История останется в этом браузере. Если очистить данные сайта, она исчезнет.</p>
+<label>Название<input id="name" required maxlength="60" placeholder="Например, лето на даче"></label>
+<label>Рассказ<textarea rows="4" id="text" maxlength="8000" placeholder="Что осталось за кадром?"></textarea></label>
+<label>Фотография<input id="file" type="file" accept="image/jpeg,image/png,image/webp"></label>
+<button type="button" id="record">Записать голос</button><audio id="preview" controls hidden></audio>
+<p id="notice" role="status"></p><button class="action" id="save">Сохранить в каталоге</button>
+</form></dialog>
+</body></html>
