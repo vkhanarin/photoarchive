@@ -118,3 +118,4 @@ dialog h2{font-size:32px}
 #story{font-size:18px}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+@media(min-width:741px){.photo img{object-position:center 79%}}
