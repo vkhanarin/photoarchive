@@ -5,52 +5,79 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Открой комнату. Фотоархив клуба «Общий доступ»</title>
 <meta name="theme-color" content="#f1ece0">
-<meta name="description" content="Семейные снимки, голоса и рассказы клуба «Общий доступ». Загляните в одну из комнат памяти или запишите свою историю.">
+<meta name="description" content="Фотографии, звуки и рассказы клуба «Общий доступ». Пролистайте семейный альбом, послушайте город или запишите свою историю.">
 <link rel="icon" href="light.webp">
-<link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="style.css?v=2">
-<script defer src="wave.js"></script><script defer src="archive.js"></script>
+<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css?v=3"><link rel="stylesheet" href="rooms.css">
+<script defer src="wave.js?v=3"></script><script defer src="stories.js"></script><script defer src="archive.js?v=3"></script>
 </head>
 <body id="top">
 <header><a href="#top" class="brand">Общий доступ</a>
 <button id="menu" aria-expanded="false" aria-controls="nav">Меню</button>
-<nav id="nav"><a href="#catalog">Каталог</a><button id="info">О проекте</button><button class="studio">Студия записи</button></nav>
+<nav id="nav"><a href="#catalog">Каталог</a><a href="#about">О проекте</a><a href="#album">Альбом</a><a href="#sound">Звуки</a><a href="#studio">Студия записи</a></nav>
 </header>
 <main>
 <section class="intro">
 <small>Фотографии · Звук · Рассказы</small>
 <div class="headline"><h1>Открой <i>комнату.</i></h1><p>Чужие снимки, голоса и истории, к которым можно вернуться.</p></div>
 <div class="feature">
-<button id="door" class="photo" aria-label="Рассмотреть фотографию двери"><img src="light.webp" alt="Полоска света из приоткрытой двери" fetchpriority="high"></button>
+<button id="door" class="photo" aria-label="Открыть комнату «Свет в подъезде»"><img src="light.webp" alt="Полоска света из приоткрытой двери" fetchpriority="high"></button>
 <aside><small>Из архива</small><h2>Свет в<br><i>подъезде</i></h2><p>Вечером дверь хлопает громче обычного.</p><button class="listen">Слушать запись</button></aside>
 </div>
 <div class="caption"><small>Фотография из серии «Комнаты памяти»</small><small>Свет в подъезде</small><a href="#sound">К записи ↓</a></div>
 </section>
-<section id="catalog">
-<div class="headline"><h2>Каталог комнат</h2><input type="search" id="search" placeholder="Найти по названию" aria-label="Найти по названию"></div>
-<div id="filters"><button aria-pressed="true">Все</button><button aria-pressed="false">Фото</button><button aria-pressed="false">Звук</button><button aria-pressed="false">Рассказы</button></div>
-<div id="rooms" aria-live="polite"></div>
-<p id="empty" hidden>Такой комнаты пока нет. <button id="reset">Показать все</button></p>
-<section id="sound">
-<div><small>Аудиоархив</small><h2>Свет в подъезде</h2><p>Шаги по лестнице, ключи и хлопок двери.</p></div>
+<section class="split space" id="about">
+<div><small>О клубе</small><h2>Всё началось<br>с папки <i>«Семейное».</i></h2>
+<p>На старом компьютере нашлись фотографии без подписей. Мы разложили их на столе. На одном снимке мама узнала реку, а бабушка вспомнила, как они чуть не уехали без сумки с яблоками.</p>
+<p>Так появился «Общий доступ». В клубе мы собираем снимки и то, что о них рассказывают. Для каждой истории открываем отдельную комнату.</p>
+<a class="ink" href="#catalog">Заглянуть в каталог ↓</a></div>
+<a class="prints" href="#album" aria-label="Листать семейный альбом"><img src="summer0.webp" alt=""><figure><img src="summer1.webp" alt="Дорога к реке через поле"><figcaption>К речке, июль 1997 г.</figcaption></figure></a>
+</section>
+<section class="week bleed"><img src="chair.webp" alt="Деревянный стул рядом со столом" loading="lazy"><div><small>Комната недели</small><h2>Место <i>рядом</i></h2>
+<p>У круглого стола всегда был лишний стул. На нём лежали газеты, клубки и иногда кот. Перед ужином бабушка всё это убирала. Кот возвращался почти сразу.</p>
+<p>Однажды я спросил, кого мы ждём.</p><button class="ink" data-room="chair">Читать дальше ↗</button></div></section>
+<section id="catalog" class="space">
+<div class="headline"><h2>Каталог <i>комнат</i></h2><input type="search" id="search" placeholder="Найти по названию" aria-label="Найти по названию"></div>
+<div id="filters"><button aria-pressed="true">Все</button><button>Фото</button><button>Звук</button><button>Рассказы</button><button hidden>Мои</button></div>
+<div id="rooms" aria-live="polite"></div><p id="empty" hidden>Такой комнаты пока нет. <button id="reset">Показать все</button></p>
+</section>
+<section id="album" class="bleed space"><div class="headline"><div><small>Семейный альбом</small><h2>Одно <i>лето</i></h2></div>
+<div class="arrows"><button aria-label="Предыдущий кадр">←</button><button aria-label="Следующий кадр">→</button></div></div>
+<div class="book"><button id="page" aria-label="Перелистнуть альбом"><img src="summer0.webp" alt="Бабушка в электричке"></button>
+<div aria-live="polite"><small id="date"></small><h3 id="note"></h3><p id="memory"></p></div></div>
+<div id="film"></div></section>
+<section id="places" class="space"><small>По мотивам серии «Пауза»</small><h2>Места, которые <i>мы помним</i></h2>
+<div class="landscapes"><button data-room="album"><img src="album.webp" alt="" loading="lazy"><span>Альбом</span></button><button data-room="voice"><img src="voice.webp" alt="" loading="lazy"><span>Голос</span></button><button data-room="cottage"><img src="cottage.webp" alt="" loading="lazy"><span>Дача</span></button></div></section>
+<section id="sound" class="space bleed">
+<div><small>Аудиоархив</small><h2>Звуки <i>прошлого</i></h2><p id="description">Шаги по лестнице, ключи и хлопок двери.</p>
 <div class="player"><audio preload="metadata" src="stairs.mp3" id="stairs"></audio>
 <div id="wave"><input type="range" min="0" max="24" step="0.1" value="0" aria-label="Позиция записи"></div>
-<div class="controls"><button id="play">Слушать</button><output id="time">0:24</output></div></div>
+<div class="controls"><button id="play">Слушать</button><output id="time">0:24</output></div></div></div>
+<div id="tracks"><button aria-pressed="true">Свет в подъезде</button><button aria-pressed="false">Дождь по стеклу</button><button aria-pressed="false">Последний трамвай</button></div>
 </section>
+<section id="behind" class="split space"><div><small>Снимок у реки</small><h2>За пределами<br><i>кадра</i></h2>
+<p>Эта фотография пролежала в ящике двадцать лет. Нашли её случайно, когда искали инструкцию к швейной машинке.</p><p>На обороте бабушкиным почерком написано, что было дальше.</p>
+<button id="turn" class="ink">Перевернуть снимок ↻</button></div>
+<button class="flip" aria-label="Показать оборот фотографии" aria-pressed="false"><span><img src="summer3.webp" alt="Двое купаются в реке на закате"><i>Жара стояла страшная.<br>В воду полезли прямо в одежде!<br><br>На обратном пути весь вагон<br>пах речкой.<br><br>Июль, 1997 г.</i></span></button>
 </section>
-<section class="invite"><div><h2><i>Есть своя история?</i></h2><p>Можно записать её голосом и добавить свою комнату.</p></div>
-<button class="studio action">Открыть студию записи</button></section>
-</main>
-<footer><span class="brand">Общий доступ</span><a href="#top">Вверх ↑</a></footer>
-<dialog id="reader" aria-labelledby="title"><button class="close" aria-label="Закрыть">×</button><img id="picture" alt=""><article><small id="type"></small><h2 id="title"></h2><p id="story"></p><audio controls id="voice" hidden></audio><button id="remove" hidden>Удалить из моего архива</button></article></dialog>
-<dialog id="editor" aria-labelledby="heading"><button class="close" aria-label="Закрыть">×</button><form>
-<small>Студия записи</small><h2 id="heading">Своя комната</h2>
-<p>История останется в этом браузере. Если очистить данные сайта, она исчезнет.</p>
-<label>Название<input id="name" required maxlength="60" placeholder="Например, лето на даче"></label>
+<section class="space bleed" id="studio"><small>Студия записи</small><h2>Есть своя <i>история?</i></h2>
+<div class="steps"><div><h3>Выбери снимок</h3><p>Подойдёт даже смазанный кадр. Главное, чтобы ты помнил, что было в тот день.</p></div>
+<div><h3>Добавь голос</h3><p>Расскажи о том, кто остался за камерой. Можно записать до трёх минут или написать пару строк.</p></div>
+<div><h3>Открой комнату</h3><p>Она появится в твоём каталоге. Сохрани её файлом, если хочешь поделиться с близкими.</p></div></div>
+<form><div><label class="picker"><span id="choose">＋ Выбрать фотографию</span><input id="file" type="file" accept="image/jpeg,image/png,image/webp"><img hidden id="thumb" alt="Выбранная фотография"></label><button id="clear" type="button" hidden>Убрать фотографию</button></div>
+<div><label>Название<input id="name" required maxlength="60" placeholder="Например, лето на даче"></label>
 <label>Рассказ<textarea rows="4" id="text" maxlength="8000" placeholder="Что осталось за кадром?"></textarea></label>
-<label>Фотография<input id="file" type="file" accept="image/jpeg,image/png,image/webp"></label>
-<button type="button" id="record">Записать голос</button><audio id="preview" controls hidden></audio>
+<div class="rec"><button type="button" id="record">Записать голос</button><button type="button" id="discard" hidden>Убрать запись</button></div><audio id="preview" controls hidden></audio>
 <p id="notice" role="status"></p><button class="action" id="save">Сохранить в каталоге</button>
-</form></dialog>
+<p class="fine">Комната сохранится только в этом браузере.</p></div>
+</form></section>
+<section id="faq" class="space split"><h2>Можно<br><i>спросить?</i></h2><div>
+<details><summary>Кто увидит мою комнату?</summary><p>Любой, кто откроет сайт в этом профиле браузера. Мы не загружаем твои фотографии и записи на сервер.</p></details>
+<details><summary>Можно обойтись без фотографии?</summary><p>Да. Дай комнате название и добавь рассказ или запись. Один снимок с названием тоже подойдёт.</p></details>
+<details><summary>Как поделиться историей?</summary><p>У открытых комнат есть ссылка. Для личной комнаты выбери «Скачать комнату» и отправь файл близким. Он открывается в браузере без интернета.</p></details>
+<details><summary>Что будет, если очистить данные сайта?</summary><p>Личные комнаты исчезнут. Заранее скачай те, которые хочешь сохранить.</p></details>
+<details><summary>Откуда взялись истории?</summary><p>Это художественные миниатюры по мотивам четырёх серий плакатов «Общего доступа». Семейный альбом иллюстрирует вымышленную поездку, а звуки собраны специально для архива.</p></details></div></section>
+</main>
+<footer class="bleed"><div><small>Клуб воспоминаний</small><h2>У каждой истории<br><i>есть место.</i></h2><a href="#studio" class="ink">Создать комнату ↑</a></div><img loading="lazy" src="light.webp" alt=""><div><a class="brand" href="#top">Общий доступ</a><a href="#catalog">Каталог</a><a href="#album">Альбом</a><a href="#sound">Звуки</a><a href="#top">Вверх ↑</a></div></footer>
+<dialog id="reader" aria-labelledby="title"><button class="close" aria-label="Закрыть">×</button><div id="viewer"><img id="picture" alt=""></div><article><small id="type"></small><h2 id="title"></h2><p id="story"></p><audio controls id="voice" hidden></audio><p id="credit"></p><div class="tools"><button id="share"></button><button id="next">Следующая комната →</button></div><button id="remove" hidden>Удалить из моего архива</button></article></dialog>
 </body></html>
 
