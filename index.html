@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Открой комнату. Фотоархив клуба «Общий доступ»</title>
-<meta name="theme-color" content="#f1ece0">
+<meta name="theme-color" content="#ffefcf">
 <meta name="description" content="Фотографии, звуки и рассказы клуба «Общий доступ». Пролистайте семейный альбом, послушайте город и откройте истории за снимками.">
 <link rel="icon" href="light.webp">
 <link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="style.css?v=5">
-<link rel="stylesheet" href="rooms.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="rooms.css?v=6">
 </head>
 <body id="top">
 <header>
@@ -24,22 +24,26 @@
 </header>
 <main>
 <section class="intro">
-<small>Фотографии · Звук · Рассказы</small>
-<div class="headline"><h1>Открой <i>комнату.</i></h1>
-<p>Чужие снимки, звуки и истории, к которым можно вернуться.</p>
+<div class="cover">
+<small>Фотоархив клуба «Общий доступ»</small>
+<h1>Открой<br>комнату</h1>
+<p>У каждой истории есть место.</p>
+<a href="#catalog">Все комнаты ↓</a>
 </div>
-<div class="feature">
-<a href="#room-light" class="photo" aria-label="Открыть комнату «Свет в подъезде»"><img src="light.webp" alt="Полоска света из приоткрытой двери" fetchpriority="high"></a>
-<aside>
-<small>Из архива</small>
-<h2>Свет в<br><i>подъезде</i></h2>
-<p>Вечером дверь хлопает громче обычного.</p><a class="listen" href="#sound">К аудиоархиву</a>
-</aside>
-</div>
-<div class="caption">
-<small>Фотография из серии «Комнаты памяти»</small>
-</div>
+<a class="negative" href="#album">
+<img src="summer0.webp" alt="В электричке по дороге на дачу" fetchpriority="high">
+<span>Сумку с яблоками взяли?</span>
+<small>Листать альбом ↗</small>
+</a>
 </section>
+<div class="film">
+<a href="#room-light"><img src="light.webp" alt="Свет в подъезде"></a>
+<a href="#week"><img src="chair.webp" alt="Место рядом"></a>
+<a href="#sound"><img src="tram.webp" alt="Послушать трамвай"></a>
+<a href="#album"><img src="summer1.webp" alt="По дороге к реке"></a>
+<a href="#about"><img src="summer2.webp" alt="О клубе"></a>
+<a href="#studio"><img src="kitchen.webp" alt="Приглашение в клуб"></a>
+</div>
 <section class="split space" id="about">
 <div>
 <small>О клубе</small>
@@ -200,15 +204,15 @@
   <div class="tracks">
     <div id="track-stairs">
       <h3>Свет в подъезде</h3>
-      <audio controls preload="metadata" aria-label="Шаги на лестнице" src="stairs.mp3?v=5"></audio>
+      <audio controls preload="metadata" aria-label="Шаги на лестнице" src="stairs.mp3?v=6"></audio>
     </div>
     <div id="track-rain">
       <h3>Дождь по стеклу</h3>
-      <audio controls preload="metadata" aria-label="Дождь у окна" src="rain.mp3?v=5"></audio>
+      <audio controls preload="metadata" aria-label="Дождь у окна" src="rain.mp3?v=6"></audio>
     </div>
     <div id="track-tram">
       <h3>Последний трамвай</h3>
-      <audio controls preload="metadata" aria-label="Поездка в трамвае" src="tram.mp3?v=5"></audio>
+      <audio controls preload="metadata" aria-label="Поездка в трамвае" src="tram.mp3?v=6"></audio>
     </div>
   </div>
 </section>

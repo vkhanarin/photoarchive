@@ -1,8 +1,8 @@
 /* Каталог */
 .switch {position:absolute;width:1px;height:1px;opacity:0}
-.switch:focus-visible + label,#turn:focus-visible ~ .flip {outline:2px solid #883826;outline-offset:3px}
+.switch:focus-visible + label,#turn:focus-visible ~ .flip {outline:2px solid #ac2616;outline-offset:3px}
 .catalogue>label {display:inline-block;padding:8px 0;margin-right:3vw;border-bottom:2px solid transparent}
-.catalogue>label:hover,.catalogue input:checked + label {border-color:#883826;color:#883826}
+.catalogue>label:hover,.catalogue input:checked + label {border-color:#ac2616;color:#ac2616}
 .rooms,.landscapes {display:flex;flex-wrap:wrap;gap:46px 2%;margin-top:32px}
 .room,.landscapes a {width:32%;position:relative}
 .room img,.landscapes img {height:auto;transition:box-shadow .3s,transform .3s}
@@ -24,7 +24,7 @@
   position:relative;
   margin:auto;
   width:min(100%,1080px);
-  background:#f1ece0;
+  background:#fff2d6;
   animation:appear .42s ease-out;
 }
 .art {width:45%;padding:2%}
@@ -37,11 +37,11 @@
 @keyframes appear {from {opacity:0;transform:translateY(16px)} to {opacity:1;transform:translateY(0)}}
 
 /* Семейный альбом */
-#album {background:#e4dcc7}
+#album {background:#ead9ba}
 .album {display:flex;flex-wrap:wrap;justify-content:center;gap:1%}
 .album>label {width:9%;margin-top:48px;opacity:.65;padding:3px;border:1px solid transparent}
 .album>label img {aspect-ratio:1.55}
-.album>label:hover,.album input:checked + label {opacity:1;border-color:#883826}
+.album>label:hover,.album input:checked + label {opacity:1;border-color:#ac2616}
 .book {
   display:none;
   order:-1;
@@ -61,7 +61,7 @@
 .book h3 {margin:24px 0 18px}
 .arrows {display:flex;gap:10px}
 .arrows label {border:1px solid #b6b09e;width:46px;text-align:center;font-size:22px;line-height:42px}
-.arrows label:hover {background:#253124;color:#f1ece0}
+.arrows label:hover {background:#191915;color:#fff2d6}
 
 .landscapes a {animation:float 4s ease-in-out infinite alternate}
 .landscapes a:nth-child(2) {animation-delay:-3s}
