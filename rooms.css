@@ -4,7 +4,14 @@
 .catalogue>label {display:inline-block;padding:8px 0;margin-right:3vw;border-bottom:2px solid transparent}
 .catalogue>label:hover,.catalogue input:checked + label {border-color:#ac2616;color:#ac2616}
 .rooms,.landscapes {display:flex;flex-wrap:wrap;gap:46px 2%;margin-top:32px}
-.room,.landscapes a {width:32%;position:relative}
+.landscapes a {width:32%;position:relative}
+/* Ширина карточки зависит от пропорций оригинала. В одном ряду высота у всех одинаковая. */
+.room {position:relative;flex:var(--ratio) 1 0;min-width:28%}
+.archive {--ratio:calc(735 / 1040)}
+.home {--ratio:calc(735 / 1067)}
+.city {--ratio:calc(735 / 1074)}
+.pause {--ratio:calc(735 / 980)}
+.room img {aspect-ratio:var(--ratio);object-fit:contain}
 .room img,.landscapes img {height:auto;transition:box-shadow .3s,transform .3s}
 .room:hover img,.room:focus img,.landscapes a:hover img {transform:translateY(-7px);box-shadow:0 12px 20px #241f1626}
 .room small {display:block;margin:18px 0 7px;font-size:clamp(10px,.8vw,12px)}
@@ -63,10 +70,6 @@
 .arrows label {border:1px solid #b6b09e;width:46px;text-align:center;font-size:22px;line-height:42px}
 .arrows label:hover {background:#191915;color:#fff2d6}
 
-.landscapes a {animation:float 4s ease-in-out infinite alternate}
-.landscapes a:nth-child(2) {animation-delay:-3s}
-.landscapes a:nth-child(3) {animation-delay:-1.5s}
-@keyframes float {from {transform:translateY(-5px)} to {transform:translateY(7px)}}
 
 /* Оборот фотографии */
 .flip {perspective:1400px;transform:rotate(4deg);aspect-ratio:1.44;width:46%;display:block}
@@ -78,7 +81,7 @@
 #turn:checked ~ div .ink span:last-child {display:inline}
 
 @media (max-width:900px) {
-  .room {width:49%}
+  .room {min-width:44%;max-width:52%}
   .book>label {width:48%}
   .book>div {width:52%}
   .sheet p {font-size:16px}
@@ -99,6 +102,7 @@
   .catalogue>label {font-size:14px}
 }
 @media (max-width:560px) {
+  .room {flex:none;max-width:none}
   .room,.landscapes a {width:100%}
   .room small {margin-top:13px}
   .landscapes {gap:24px}
