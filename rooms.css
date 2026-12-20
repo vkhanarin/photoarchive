@@ -3,20 +3,18 @@
 .switch:focus-visible + label,#turn:focus-visible ~ .flip {outline:2px solid #ac2616;outline-offset:3px}
 .catalogue>label {display:inline-block;padding:8px 0;margin-right:3vw;border-bottom:2px solid transparent}
 .catalogue>label:hover,.catalogue input:checked + label {border-color:#ac2616;color:#ac2616}
-.rooms,.landscapes {display:flex;flex-wrap:wrap;gap:46px 2%;margin-top:32px}
-.landscapes a {width:32%;position:relative}
-/* Ширина карточки зависит от пропорций оригинала. В одном ряду высота у всех одинаковая. */
-.room {position:relative;flex:var(--ratio) 1 0;min-width:28%}
+.rooms {display:flex;flex-wrap:wrap;gap:2vw 1%;margin-top:3vw}
+.room {position:relative;flex:var(--ratio) 1 0;min-width:14%;max-width:18%;text-align:left}
 .archive {--ratio:calc(735 / 1040)}
 .home {--ratio:calc(735 / 1067)}
 .city {--ratio:calc(735 / 1074)}
 .pause {--ratio:calc(735 / 980)}
-.room img {aspect-ratio:var(--ratio);object-fit:contain}
-.room img,.landscapes img {height:auto;transition:box-shadow .3s,transform .3s}
-.room:hover img,.room:focus img,.landscapes a:hover img {transform:translateY(-7px);box-shadow:0 12px 20px #241f1626}
-.room small {display:block;margin:18px 0 7px;font-size:clamp(10px,.8vw,12px)}
-.room strong {display:block;font:400 clamp(25px,2.35vw,38px)/1.14 pt-serif,serif;letter-spacing:-.03em}
-.room strong:after {content:"↗";position:absolute;right:2px;font:18px golos-text;top:auto}
+.room img {aspect-ratio:var(--ratio);object-fit:contain;transition:box-shadow .3s,transform .3s}
+.room:hover img,.room:focus-visible img {transform:translateY(-7px);box-shadow:0 12px 20px #241f1630}
+.room small {display:none}
+.room strong {display:block;font:normal clamp(11px,1vw,18px) pt-mono,monospace;text-transform:uppercase;margin-top:12px}
+.room strong:after {content:"↗";float:right}
+#f2:checked ~ .rooms .room,#f3:checked ~ .rooms .room {max-width:none;min-width:28%}
 #f1:checked ~ .rooms a:not(.kind1),
 #f2:checked ~ .rooms a:not(.kind2),
 #f3:checked ~ .rooms a:not(.kind3) {display:none}
@@ -71,43 +69,20 @@
 .arrows label:hover {background:#191915;color:#fff2d6}
 
 
-/* Оборот фотографии */
-.flip {perspective:1400px;transform:rotate(4deg);aspect-ratio:1.44;width:46%;display:block}
-.flip span {position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s ease-in-out}
-#turn:checked ~ .flip span {transform:rotateY(180deg)}
-.flip img,.flip i {width:100%;height:100%;position:absolute;inset:0;backface-visibility:hidden;box-shadow:2px 12px 25px #3a200629;background:#fff9ea;padding:3%}
-.flip i {transform:rotateY(180deg);color:#3b4e60;font: min(2.2vw,32px)/1.02 note;padding:9%}
-#behind .ink span:last-child,#turn:checked ~ div .ink span:first-child {display:none}
-#turn:checked ~ div .ink span:last-child {display:inline}
 
-@media (max-width:900px) {
-  .room {min-width:44%;max-width:52%}
-  .book>label {width:48%}
-  .book>div {width:52%}
-  .sheet p {font-size:16px}
+@media(max-width:900px){
+ .room {min-width:28%;max-width:none}
+ .rooms {gap:4vw 1.5%}
+ .room strong {font-size:clamp(9px,1.75vw,14px)}
 }
-@media (max-width:740px) {
-  .sheet {display:block}
-  .sheet>div {width:100%;padding:18px 7% 36px}
-  .art {display:block;width:100%;padding:52px 7% 0}
-  .art img {max-height:48vh}
-  .story {padding:3vh 4vw}
-  .album>label {width:23%;margin-top:32px}
-  .book {flex-direction:column}
-  .book>label,.book>div {width:100%;padding:6%}
-  .book>div {padding-top:0;background:none}
-  .book h3 {margin:12px 0}
-  .flip {width:94%;margin:48px auto 0}
-  .flip i {font-size:4.35vw}
-  .catalogue>label {font-size:14px}
-}
-@media (max-width:560px) {
-  .room {flex:none;max-width:none}
-  .room,.landscapes a {width:100%}
-  .room small {margin-top:13px}
-  .landscapes {gap:24px}
-}
-@media (prefers-reduced-motion:reduce) {
-  html {scroll-behavior:auto}
-  *,*:before,*:after {animation:none!important;transition:none!important}
+@media(max-width:740px){
+ .sheet {flex-direction:column}
+ .art,.sheet>div {width:100%;padding:5%}
+ .art img {max-height:42vh}
+ .album>label {width:22%;margin-top:20px}
+ .book {flex-direction:column}
+ .book>label,.book>div {width:100%;padding:5%}
+ .book>div {padding-top:0;background:none}
+ .book h3 {margin:10px 0}
+ .catalogue>label {font-size:14px}
 }
